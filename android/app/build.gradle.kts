@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.wifipasswordfinderbd.wifi_password_finder_bd"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
