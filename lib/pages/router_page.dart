@@ -19,13 +19,22 @@ class _RouterPageState extends State<RouterPage> {
   NetworkSnapshot? _snapshot;
   bool _loading = false;
   bool _opening = false;
+  bool _routerIpInitialized = false;
 
   @override
   void initState() {
     super.initState();
-    _routerIpController =
-        TextEditingController(text: AppState.of(context).routerIp);
+    _routerIpController = TextEditingController();
     _refresh();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_routerIpInitialized) {
+      _routerIpController.text = AppState.of(context).routerIp;
+      _routerIpInitialized = true;
+    }
   }
 
   @override

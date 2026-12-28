@@ -1,3 +1,4 @@
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'pages/dashboard_page.dart';
@@ -6,6 +7,7 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('bn');
   final appState = AppState();
   await appState.load();
   runApp(WifiPasswordFinderApp(state: appState));
